@@ -9,7 +9,7 @@ scene.background = new THREE.Color('#aab8b0');
 scene.fog = new THREE.FogExp2('#aab8b0', 0.0032);
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 500);
-camera.position.set(34, 29, 37);
+camera.position.set(34, 29, 37);\ncamera.lookAt(0, 3, 7);
 const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -172,7 +172,7 @@ const ns=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMate
 const shaftMat=new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.055,depthWrite:false,blending:THREE.AdditiveBlending});
 for(let i=0;i<5;i++){const shaft=new THREE.Mesh(new THREE.ConeGeometry(2.4+i*.45,23,24,1,true),shaftMat);shaft.position.set(-17+i*3.2,14,-10+i*3);shaft.rotation.z=Math.PI/9;site.add(shaft);}
 
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=10;controls.maxDistance=115;controls.target.set(0,3,7);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxPolarAngle=Math.PI*.49;controls.minDistance=10;controls.maxDistance=115;controls.target.set(0,3,7);\ncontrols.update();
 const aerialPos=new THREE.Vector3(34,29,37), aerialTarget=new THREE.Vector3(0,3,7);
 const groundPos=new THREE.Vector3(2.5,5.6,39), groundTarget=new THREE.Vector3(-1,4.2,3);
 function moveCamera(pos,target){camera.position.copy(pos);controls.target.copy(target);controls.update();}
@@ -181,5 +181,5 @@ document.querySelector('#ground').onclick=()=>{moveCamera(groundPos,groundTarget
 document.querySelector('#north').onclick=()=>{moveCamera(new THREE.Vector3(0,58,0.01),new THREE.Vector3(0,0,0));setActive('north');};
 document.querySelector('#reset').onclick=()=>{moveCamera(aerialPos,aerialTarget);setActive('aerial');};
 function setActive(id){document.querySelectorAll('.controls button').forEach(b=>b.classList.toggle('active',b.id===id));}
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);} animate();\n\n// Keep a readable diagnostic on-screen instead of silently showing an empty canvas.\naddEventListener('error', (event) => {\n  const panel = document.createElement('div');\n  panel.style.cssText = 'position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;padding:16px 20px;border-radius:12px;background:#281d1b;color:#fff;font:13px/1.5 sans-serif;';\n  panel.textContent = '3D 렌더링 오류: ' + (event.message || '알 수 없는 오류');\n  document.body.appendChild(panel);\n});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
