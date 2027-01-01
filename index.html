@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15241f" />
+  <title>TKMC · Tacloban Korean Methodist Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; font-family: "DM Sans","Noto Sans KR",sans-serif; background:#101915; color:#f2f0e8; }
+    * { box-sizing:border-box; }
+    body { margin:0; overflow:hidden; }
+    #scene { position:fixed; inset:0; }
+    canvas { display:block; width:100%; height:100%; }
+    .panel { position:fixed; z-index:2; background:rgba(17,27,23,.78); border:1px solid rgba(255,255,255,.12); box-shadow:0 16px 48px #0005; backdrop-filter:blur(18px); border-radius:16px; }
+    .brand { top:22px; left:22px; padding:15px 18px; max-width:min(360px,calc(100vw - 44px)); }
+    .eyebrow { color:#c5a875; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:5px 0 3px; font-size:19px; letter-spacing:-.03em; }
+    .sub { color:#aebbb2; font-size:11px; line-height:1.5; }
+    .controls { top:22px; right:22px; display:flex; flex-wrap:wrap; gap:7px; padding:9px; max-width:calc(100vw - 44px); }
+    button { border:1px solid #ffffff20; color:#e9eee8; background:#ffffff0b; border-radius:10px; padding:10px 13px; font:600 11px inherit; cursor:pointer; transition:.2s; }
+    button:hover { background:#ffffff18; }
+    button.active { background:#c5a875; border-color:#c5a875; color:#18221c; }
+    .legend { left:22px; bottom:22px; padding:13px 16px; font-size:11px; color:#c4cec6; line-height:1.8; }
+    .legend strong { color:#f4eee2; }
+    .status { right:22px; bottom:22px; padding:11px 14px; font-size:10px; color:#b8c5bb; }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#8bc6a0; margin-right:7px; }
+    #hint { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:2; color:#e2e9e1; background:#101915aa; border:1px solid #ffffff1b; border-radius:99px; padding:9px 14px; font-size:10px; white-space:nowrap; }
+    @media(max-width:650px) { .brand{top:12px;left:12px}.controls{top:auto;right:12px;left:12px;bottom:86px;justify-content:center}.legend{left:12px;bottom:12px}.status{display:none}#hint{display:none} }
+  </style>
+</head>
+<body>
+  <div id="scene"></div>
+  <header class="panel brand">
+    <div class="eyebrow">Tacloban · Leyte · Philippines</div>
+    <h1>Tacloban Korean Methodist Church</h1>
+    <div class="sub">TKMC · Reference-based 3D site model</div>
+  </header>
+  <nav class="panel controls" aria-label="Camera controls">
+    <button id="aerial" class="active">Aerial map</button>
+    <button id="ground">Courtyard view</button>
+    <button id="north">North-up</button>
+    <button id="reset">Reset</button>
+  </nav>
+  <aside class="panel legend"><strong>MAP ORIENTATION</strong><br>↑ NORTH &nbsp; · &nbsp; EAST →<br><span style="color:#c5a875">●</span> TKMC church &nbsp; <span style="color:#80a78a">●</span> vegetation</aside>
+  <div class="panel status"><span class="dot"></span>3D scene ready · approximate survey geometry</div>
+  <div id="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
